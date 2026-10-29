@@ -84,7 +84,7 @@ function gitBranch(cwd: string): string {
 }
 
 export function render(input: Input, opts: { configDir?: string; now: number; git: (cwd: string) => string }): string {
-  const model = (input.model?.display_name?.trim() || input.model?.id || 'Unknown').replace(/\s*\([^)]*context[^)]*\)/i, '');
+  const model = (input.model?.display_name?.trim() || input.model?.id || 'Unknown').replace(/\s*\([^)]*context[^)]*\)/i, '').replace(/\s+\d+(\.\d+)*$/, '');
   const label = profileLabel(opts.configDir);
   const ctx = contextPercent(input.context_window);
   const ctxColor = ctx >= 85 ? RED : ctx >= 70 ? YELLOW : GREEN;
