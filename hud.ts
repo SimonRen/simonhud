@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Claude Code statusline: [model · profile] context | project git:(branch*) | 5h usage | 7d usage
+// Claude Code statusline: [model·profile] context |project git:(branch*) |5h usage |7d usage
 import { execFileSync } from 'node:child_process';
 import { basename } from 'node:path';
 
@@ -16,7 +16,6 @@ export type Input = {
 };
 
 const RESET = '\x1b[0m';
-const DIM = '\x1b[2m';
 const RED = '\x1b[31m';
 const GREEN = '\x1b[32m';
 const YELLOW = '\x1b[33m';
@@ -29,10 +28,6 @@ const paint = (color: string, text: string) => `${color}${text}${RESET}`;
 const clamp = (n: number) => Math.min(100, Math.max(0, Math.round(n)));
 const isNum = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
 
-function bar(percent: number, color: string): string {
-  const filled = percent > 0 ? Math.max(1, Math.ceil(percent / 20)) : 0;
-  return `${color}${'█'.repeat(filled)}${DIM}${'░'.repeat(5 - filled)}${RESET} ${paint(color, `${percent}%`)}`;
-}
 
 // CLAUDE_CONFIG_DIR=~/.claude-tes → "tes"; unset or plain ~/.claude → no label.
 export function profileLabel(configDir: string | undefined): string {
@@ -62,7 +57,7 @@ function usage(w: Window | undefined, now: number): string | null {
   const pct = clamp(w.used_percentage);
   const color = pct >= 90 ? RED : pct >= 75 ? BRIGHT_MAGENTA : BRIGHT_BLUE;
   const reset = formatReset(w.resets_at, now);
-  return reset ? `${bar(pct, color)} (${reset})` : bar(pct, color);
+  return paint(color, reset ? `${pct}% (${reset})` : `${pct}%`);
 }
 
 // `## main...origin/main [ahead 1]` / `## No commits yet on main` → branch, plus any change line → dirty.
@@ -88,7 +83,7 @@ export function render(input: Input, opts: { configDir?: string; now: number; gi
   const label = profileLabel(opts.configDir);
   const ctx = contextPercent(input.context_window);
   const ctxColor = ctx >= 85 ? RED : ctx >= 70 ? YELLOW : GREEN;
-  const parts = [`${paint(CYAN, `[${label ? `${model} · ${label}` : model}]`)} ${bar(ctx, ctxColor)}`];
+  const parts = [`${paint(CYAN, `[${label ? `${model}·${label}` : model}]`)} ${paint(ctxColor, `${ctx}%`)}`];
 
   if (input.cwd) {
     const branch = opts.git(input.cwd);
@@ -100,7 +95,7 @@ export function render(input: Input, opts: { configDir?: string; now: number; gi
     const part = usage(w, opts.now);
     if (part) parts.push(part);
   }
-  return parts.join(' | ');
+  return parts.join(' |');
 }
 
 if (import.meta.main) {

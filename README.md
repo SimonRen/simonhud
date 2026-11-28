@@ -3,16 +3,16 @@
 Minimal statusline for [Claude Code](https://docs.claude.com/en/docs/claude-code/statusline). One TypeScript file, no runtime dependencies, no network calls.
 
 ```
-[Opus · tes] █░░░░ 8% | simonhud git:(main*) | █░░░░ 3% (3.6h) | ████░ 67% (4.6d)
+[Opus·tes] 8% |simonhud git:(main*) |3% (3.6h) |67% (4.6d)
 ```
 
 | Segment | Meaning |
 |---|---|
-| `[Opus · tes]` | Model name without its version number, plus the profile label from `CLAUDE_CONFIG_DIR` (see below) |
-| `█░░░░ 8%` | Context window used |
+| `[Opus·tes]` | Model name without its version number, plus the profile label from `CLAUDE_CONFIG_DIR` (see below) |
+| `8%` | Context window used |
 | `simonhud git:(main*)` | Working directory name, git branch, `*` when the tree is dirty |
-| `█░░░░ 3% (3.6h)` | 5-hour usage limit, time until reset |
-| `████░ 67% (4.6d)` | 7-day usage limit, time until reset |
+| `3% (3.6h)` | 5-hour usage limit, time until reset |
+| `67% (4.6d)` | 7-day usage limit, time until reset |
 
 Everything comes from the JSON Claude Code pipes to the statusline on stdin. The only extra work is one `git status` call (1s timeout) for the branch.
 
