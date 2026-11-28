@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Claude Code statusline: [model·profile] context |project git:(branch*) |5h usage |7d usage
+// Claude Code statusline: [model·profile] context |project (branch*) |5h usage |7d usage
 import { execFileSync } from 'node:child_process';
 import { basename } from 'node:path';
 
@@ -88,7 +88,7 @@ export function render(input: Input, opts: { configDir?: string; now: number; gi
   if (input.cwd) {
     const branch = opts.git(input.cwd);
     const project = paint(YELLOW, basename(input.cwd) || '/');
-    parts.push(branch ? `${project} ${paint(MAGENTA, 'git:(')}${paint(CYAN, branch)}${paint(MAGENTA, ')')}` : project);
+    parts.push(branch ? `${project} ${paint(MAGENTA, '(')}${paint(CYAN, branch)}${paint(MAGENTA, ')')}` : project);
   }
 
   for (const w of [input.rate_limits?.five_hour, input.rate_limits?.seven_day]) {

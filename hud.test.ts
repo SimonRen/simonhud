@@ -49,7 +49,7 @@ test('render produces the full line', () => {
     },
     { configDir: '/Users/x/.claude-tes', now, git: () => 'main*' },
   );
-  assert.equal(strip(line), '[Opus·tes] 0% |simonhud git:(main*) |3% (3.6h) |67% (4.6d)');
+  assert.equal(strip(line), '[Opus·tes] 0% |simonhud (main*) |3% (3.6h) |67% (4.6d)');
 });
 
 test('render omits usage when rate_limits are absent', () => {
