@@ -3,14 +3,14 @@
 Minimal statusline for [Claude Code](https://docs.claude.com/en/docs/claude-code/statusline). One TypeScript file, no runtime dependencies, no network calls.
 
 ```
-[Opus·tes] 8% |simonhud (main*) |3% (3.6h) |67% (4.6d)
+[Op·tes] 8% |simonhud (main*) |3% (3.6h) |67% (4.6d)
 ```
 
 | Segment | Meaning |
 |---|---|
-| `[Opus·tes]` | Model name without its version number, plus the profile label from `CLAUDE_CONFIG_DIR` (see below) |
+| `[Op·tes]` | Model name without its version number (Opus → Op, Fable → Fa, Sonnet → So), plus the profile label from `CLAUDE_CONFIG_DIR` (see below) |
 | `8%` | Context window used |
-| `simonhud (main*)` | Working directory name, git branch, `*` when the tree is dirty |
+| `simonhud (main*)` | Working directory name, git branch (first 8 chars), `*` when the tree is dirty |
 | `3% (3.6h)` | 5-hour usage limit, time until reset |
 | `67% (4.6d)` | 7-day usage limit, time until reset |
 

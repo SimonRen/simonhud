@@ -33,6 +33,7 @@ test('parseGitStatus reads branch and dirty marker', () => {
   assert.equal(parseGitStatus('## main...origin/main [ahead 1]\n'), 'main');
   assert.equal(parseGitStatus('## No commits yet on main\n?? .gitignore\n'), 'main*');
   assert.equal(parseGitStatus('## feat/x\n M a.ts\n'), 'feat/x*');
+  assert.equal(parseGitStatus('## open-platform-run4\n M a.ts\n'), 'open-pla*');
 });
 
 test('render produces the full line', () => {
@@ -49,10 +50,16 @@ test('render produces the full line', () => {
     },
     { configDir: '/Users/x/.claude-tes', now, git: () => 'main*' },
   );
-  assert.equal(strip(line), '[Opus·tes] 0% |simonhud (main*) |3% (3.6h) |67% (4.6d)');
+  assert.equal(strip(line), '[Op·tes] 0% |simonhud (main*) |3% (3.6h) |67% (4.6d)');
+});
+
+test('render abbreviates known model families', () => {
+  const name = (display_name: string) => strip(render({ model: { display_name } }, { now: 0, git: () => '' }));
+  assert.equal(name('Fable 5.2'), '[Fa] 0%');
+  assert.equal(name('Haiku 5.5'), '[Haiku] 0%');
 });
 
 test('render omits usage when rate_limits are absent', () => {
   const line = render({ model: { display_name: 'Sonnet 5.5' }, cwd: '/tmp/p' }, { now: 0, git: () => '' });
-  assert.equal(strip(line), '[Sonnet] 0% |p');
+  assert.equal(strip(line), '[So] 0% |p');
 });

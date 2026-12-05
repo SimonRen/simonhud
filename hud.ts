@@ -64,7 +64,7 @@ function usage(w: Window | undefined, now: number): string | null {
 export function parseGitStatus(out: string): string {
   const [head = '', ...changes] = out.split('\n').filter(Boolean);
   const branch = head.replace(/^## (No commits yet on )?/, '').split('...')[0].split(' ')[0];
-  return branch + (changes.length ? '*' : '');
+  return branch.slice(0, 8) + (changes.length ? '*' : '');
 }
 
 function gitBranch(cwd: string): string {
@@ -79,7 +79,8 @@ function gitBranch(cwd: string): string {
 }
 
 export function render(input: Input, opts: { configDir?: string; now: number; git: (cwd: string) => string }): string {
-  const model = (input.model?.display_name?.trim() || input.model?.id || 'Unknown').replace(/\s*\([^)]*context[^)]*\)/i, '').replace(/\s+\d+(\.\d+)*$/, '');
+  const model = (input.model?.display_name?.trim() || input.model?.id || 'Unknown').replace(/\s*\([^)]*context[^)]*\)/i, '').replace(/\s+\d+(\.\d+)*$/, '')
+    .replace(/^(Opus|Fable|Sonnet)\b/, (m) => m.slice(0, 2));
   const label = profileLabel(opts.configDir);
   const ctx = contextPercent(input.context_window);
   const ctxColor = ctx >= 85 ? RED : ctx >= 70 ? YELLOW : GREEN;
