@@ -59,6 +59,14 @@ test('render abbreviates known model families', () => {
   assert.equal(name('Haiku 5.5'), '[Haiku] 0%');
 });
 
+test('render shows effort as one letter, with max distinct from medium', () => {
+  const tag = (level?: string, configDir?: string) =>
+    strip(render({ model: { display_name: 'Opus 5.6' }, effort: level ? { level } : undefined }, { configDir, now: 0, git: () => '' }));
+  assert.equal(tag('high', '/Users/x/.claude-sg'), '[Op·sg·h] 0%');
+  assert.equal(tag(undefined, '/Users/x/.claude-sg'), '[Op·sg] 0%');
+  assert.deepEqual(['low', 'medium', 'high', 'xhigh', 'max'].map((l) => tag(l)), ['l', 'm', 'h', 'x', 'M'].map((c) => `[Op·${c}] 0%`));
+});
+
 test('render omits usage when rate_limits are absent', () => {
   const line = render({ model: { display_name: 'Sonnet 5.5' }, cwd: '/tmp/p' }, { now: 0, git: () => '' });
   assert.equal(strip(line), '[So] 0% |p');

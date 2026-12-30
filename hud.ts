@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Claude Code statusline: [model·profile] context |project (branch*) |5h usage |7d usage
+// Claude Code statusline: [model·profile·effort] context |project (branch*) |5h usage |7d usage
 import { execFileSync } from 'node:child_process';
 import { basename } from 'node:path';
 
 type Window = { used_percentage?: number | null; resets_at?: number | null } | null;
 export type Input = {
   model?: { id?: string; display_name?: string };
+  effort?: { level?: string };
   cwd?: string;
   context_window?: {
     context_window_size?: number;
@@ -82,9 +83,12 @@ export function render(input: Input, opts: { configDir?: string; now: number; gi
   const model = (input.model?.display_name?.trim() || input.model?.id || 'Unknown').replace(/\s*\([^)]*context[^)]*\)/i, '').replace(/\s+\d+(\.\d+)*$/, '')
     .replace(/^(Opus|Fable|Sonnet)\b/, (m) => m.slice(0, 2));
   const label = profileLabel(opts.configDir);
+  // low/medium/high/xhigh → first letter; max → "M" so it doesn't collide with medium.
+  const level = input.effort?.level;
+  const effort = level === 'max' ? 'M' : level?.[0];
   const ctx = contextPercent(input.context_window);
   const ctxColor = ctx >= 85 ? RED : ctx >= 70 ? YELLOW : GREEN;
-  const parts = [`${paint(CYAN, `[${label ? `${model}·${label}` : model}]`)} ${paint(ctxColor, `${ctx}%`)}`];
+  const parts = [`${paint(CYAN, `[${[model, label, effort].filter(Boolean).join('·')}]`)} ${paint(ctxColor, `${ctx}%`)}`];
 
   if (input.cwd) {
     const branch = opts.git(input.cwd);
